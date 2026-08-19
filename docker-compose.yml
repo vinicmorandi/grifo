@@ -1,0 +1,21 @@
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_USER: fonte
+      POSTGRES_PASSWORD: fonte
+      POSTGRES_DB: fonte
+    ports:
+      # 5433 is taken by docpipe on this machine
+      - "5434:5432"
+    volumes:
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+      - fonte-db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U fonte -d fonte"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  fonte-db:

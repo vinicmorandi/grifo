@@ -1,0 +1,13 @@
+{
+  "name": "fonte",
+  "version": "0.0.1",
+  "private": true,
+  "description": "Grounded question answering over Brazilian company and tax data: retrieval with verifiable citations plus tool calls to public APIs",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test"
+  }
+}
