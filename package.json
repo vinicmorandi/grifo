@@ -1,5 +1,5 @@
 {
-  "name": "fonte",
+  "name": "grifo",
   "version": "0.0.1",
   "private": true,
   "description": "Grounded question answering over Brazilian company and tax data: retrieval with verifiable citations plus tool calls to public APIs",

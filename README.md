@@ -1,9 +1,13 @@
-# fonte
+# grifo
 
 Grounded question answering over Brazilian company and tax data. The agent
 combines **retrieval** over a curated document set with **tool calls** to public
 APIs, cites the source behind every answer, and refuses when it cannot ground
 one.
+
+The name comes from *"grifo nosso"* — the phrase Brazilian legal and academic
+texts append to a quote when the emphasis is theirs. Citing the exact
+highlighted passage is this project's whole point.
 
 > **Status:** early. Ingestion is being built first. The
 > [Roadmap](#roadmap) marks what already works and what does not, so nothing
