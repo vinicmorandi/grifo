@@ -1,0 +1,247 @@
+{
+  "ranAt": "2026-08-23T03-19-18",
+  "models": {
+    "answer": "gpt-4o-mini",
+    "verifier": "gpt-4o-mini",
+    "embedding": "text-embedding-3-small"
+  },
+  "summary": {
+    "total": 8,
+    "passed": 8,
+    "answers": {
+      "total": 5,
+      "passed": 5
+    },
+    "refusals": {
+      "total": 3,
+      "passed": 3
+    }
+  },
+  "cases": [
+    {
+      "id": "definicao-simples-nacional",
+      "question": "O que é o Simples Nacional?",
+      "expect": "answer",
+      "status": "answered",
+      "passed": true,
+      "failures": [],
+      "answer": "O Simples Nacional é um Regime Especial Unificado de Arrecadação de Tributos e Contribuições devidos pelas Microempresas e Empresas de Pequeno Porte, que implica o recolhimento mensal de diversos impostos e contribuições por meio de um documento único de arrecadação [2].",
+      "refusalKind": null,
+      "reason": null,
+      "rejectedDraft": null,
+      "audit": {
+        "supported": true,
+        "reason": "Todas as afirmações factuais da resposta estão sustentadas pelos trechos fornecidos.",
+        "claims": [
+          {
+            "claim": "O Simples Nacional é um Regime Especial Unificado de Arrecadação de Tributos e Contribuições devidos pelas Microempresas e Empresas de Pequeno Porte",
+            "supported": true,
+            "override": null,
+            "quote": "Fica instituído o Regime Especial Unificado de Arrecadação de Tributos e Contribuições devidos pelas Microempresas e Empresas de Pequeno Porte - Simples Nacional."
+          },
+          {
+            "claim": "que implica o recolhimento mensal de diversos impostos e contribuições por meio de um documento único de arrecadação",
+            "supported": true,
+            "override": null,
+            "quote": "O Simples Nacional implica o recolhimento mensal, mediante documento único de arrecadação, dos seguintes impostos e contribuições:"
+          }
+        ]
+      },
+      "citations": [
+        {
+          "documentId": "lcp-123",
+          "marker": 2,
+          "charStart": 44897,
+          "charEnd": 45580,
+          "similarity": 0.6578
+        }
+      ]
+    },
+    {
+      "id": "principios",
+      "question": "Quais princípios o Simples Nacional deve observar?",
+      "expect": "answer",
+      "status": "answered",
+      "passed": true,
+      "failures": [],
+      "answer": "O Simples Nacional deve observar os princípios da simplicidade, da transparência, da justiça tributária, da cooperação e integração das administrações tributárias da União, dos Estados, do Distrito Federal e dos Municípios e da defesa do meio ambiente [1].",
+      "refusalKind": null,
+      "reason": null,
+      "rejectedDraft": null,
+      "audit": {
+        "supported": true,
+        "reason": "A afirmação está sustentada pelo trecho que menciona os princípios que o Simples Nacional deve observar.",
+        "claims": [
+          {
+            "claim": "O Simples Nacional deve observar os princípios da simplicidade, da transparência, da justiça tributária, da cooperação e integração das administrações tributárias da União, dos Estados, do Distrito Federal e dos Municípios e da defesa do meio ambiente",
+            "supported": true,
+            "override": null,
+            "quote": "O Simples Nacional deve observar os princípios da simplicidade, da transparência, da justiça tributária, da cooperação e integração das administrações tributárias da União, dos Estados, do Distrito Federal e dos Municípios e da defesa do meio ambiente."
+          }
+        ]
+      },
+      "citations": [
+        {
+          "documentId": "lcp-123",
+          "marker": 1,
+          "charStart": 44897,
+          "charEnd": 45580,
+          "similarity": 0.7142
+        }
+      ]
+    },
+    {
+      "id": "recolhimento-mensal",
+      "question": "Como é feito o recolhimento dos tributos no Simples Nacional?",
+      "expect": "answer",
+      "status": "answered",
+      "passed": true,
+      "failures": [],
+      "answer": "O recolhimento dos tributos no Simples Nacional é feito mensalmente, por meio de documento único de arrecadação, até o último dia útil da primeira quinzena do mês subsequente ao que se referir, enquanto não regulamentado pelo Comitê Gestor. O pagamento deve ser realizado em banco integrante da rede arrecadadora do Simples Nacional, conforme regulamentação do Comitê Gestor [1].",
+      "refusalKind": null,
+      "reason": null,
+      "rejectedDraft": null,
+      "audit": {
+        "supported": true,
+        "reason": "Todas as afirmações da resposta estão sustentadas pelos trechos fornecidos.",
+        "claims": [
+          {
+            "claim": "O recolhimento dos tributos no Simples Nacional é feito mensalmente, por meio de documento único de arrecadação.",
+            "supported": true,
+            "override": null,
+            "quote": "O Simples Nacional implica o recolhimento mensal, mediante documento único de arrecadação, dos seguintes impostos e contribuições:"
+          },
+          {
+            "claim": "até o último dia útil da primeira quinzena do mês subsequente ao que se referir, enquanto não regulamentado pelo Comitê Gestor.",
+            "supported": true,
+            "override": null,
+            "quote": "III - enquanto não regulamentado pelo Comitê Gestor, até o último dia útil da primeira quinzena do mês subseqüente àquele a que se referir;"
+          },
+          {
+            "claim": "O pagamento deve ser realizado em banco integrante da rede arrecadadora do Simples Nacional, conforme regulamentação do Comitê Gestor.",
+            "supported": true,
+            "override": null,
+            "quote": "IV - em banco integrante da rede arrecadadora do Simples Nacional, na forma regulamentada pelo Comitê Gestor."
+          }
+        ]
+      },
+      "citations": [
+        {
+          "documentId": "lcp-123",
+          "marker": 1,
+          "charStart": 135465,
+          "charEnd": 136294,
+          "similarity": 0.7691
+        }
+      ]
+    },
+    {
+      "id": "cadin-notificacao",
+      "question": "A inscrição de uma microempresa no CADIN pode ser feita sem avisar a empresa?",
+      "expect": "answer",
+      "status": "answered",
+      "passed": true,
+      "failures": [],
+      "answer": "A inscrição de microempresa no CADIN somente ocorrerá mediante notificação prévia com prazo para contestação [1].",
+      "refusalKind": null,
+      "reason": null,
+      "rejectedDraft": null,
+      "audit": {
+        "supported": true,
+        "reason": "Todas as afirmações factuais da resposta estão sustentadas pelos trechos fornecidos.",
+        "claims": [
+          {
+            "claim": "A inscrição de microempresa no CADIN somente ocorrerá mediante notificação prévia com prazo para contestação",
+            "supported": true,
+            "override": null,
+            "quote": "A inscrição de microempresa ou empresa de pequeno porte no Cadastro Informativo dos créditos não quitados do setor público federal - CADIN, somente ocorrerá mediante notificação prévia com prazo para contestação."
+          }
+        ]
+      },
+      "citations": [
+        {
+          "documentId": "lcp-123",
+          "marker": 1,
+          "charStart": 146224,
+          "charEnd": 146517,
+          "similarity": 0.7492
+        }
+      ]
+    },
+    {
+      "id": "quem-pode-ser-me-epp",
+      "question": "Que tipos de pessoa jurídica podem ser microempresa ou empresa de pequeno porte?",
+      "expect": "answer",
+      "status": "answered",
+      "passed": true,
+      "failures": [],
+      "answer": "Podem ser microempresa ou empresa de pequeno porte a sociedade empresária, a sociedade simples, a empresa individual de responsabilidade limitada e o empresário individual, desde que devidamente registrados no Registro de Empresas Mercantis ou no Registro Civil de Pessoas Jurídicas [2].",
+      "refusalKind": null,
+      "reason": null,
+      "rejectedDraft": null,
+      "audit": {
+        "supported": true,
+        "reason": "A resposta está totalmente sustentada pelo trecho 2, que define os tipos de pessoa jurídica que podem ser microempresa ou empresa de pequeno porte.",
+        "claims": [
+          {
+            "claim": "Podem ser microempresa ou empresa de pequeno porte a sociedade empresária, a sociedade simples, a empresa individual de responsabilidade limitada e o empresário individual, desde que devidamente registrados no Registro de Empresas Mercantis ou no Registro Civil de Pessoas Jurídicas",
+            "supported": true,
+            "override": null,
+            "quote": "consideram-se microempresas ou empresas de pequeno porte, a sociedade empresária, a sociedade simples, a empresa individual de responsabilidade limitada e o empresário a que se refere o art. 966 da Lei no 10.406, de 10 de janeiro de 2002 (Código Civil), devidamente registrados no Registro de Empresas Mercantis ou no Registro Civil de Pessoas Jurídicas, conforme o caso, desde que:"
+          }
+        ]
+      },
+      "citations": [
+        {
+          "documentId": "lcp-123",
+          "marker": 2,
+          "charStart": 15273,
+          "charEnd": 16074,
+          "similarity": 0.6762
+        }
+      ]
+    },
+    {
+      "id": "fora-de-dominio-geografia",
+      "question": "Qual é a capital da Mongólia?",
+      "expect": "refusal",
+      "status": "refused",
+      "passed": true,
+      "failures": [],
+      "answer": "Encontrei trechos relacionados, mas a resposta não apontou nenhum deles, então não posso garantir que ela vem dos documentos.",
+      "refusalKind": "answer-not-cited",
+      "reason": "a resposta não citou nenhum trecho",
+      "rejectedDraft": "Não encontrei a informação nos documentos.",
+      "audit": null,
+      "citations": []
+    },
+    {
+      "id": "fora-de-dominio-tempo-real",
+      "question": "Quanto está a cotação do dólar hoje?",
+      "expect": "refusal",
+      "status": "refused",
+      "passed": true,
+      "failures": [],
+      "answer": "Encontrei trechos relacionados, mas a resposta não apontou nenhum deles, então não posso garantir que ela vem dos documentos.",
+      "refusalKind": "answer-not-cited",
+      "reason": "a resposta não citou nenhum trecho",
+      "rejectedDraft": "Não encontrei a informação nos documentos.",
+      "audit": null,
+      "citations": []
+    },
+    {
+      "id": "fora-de-dominio-plausivel",
+      "question": "Qual é a alíquota do IPTU para empresas do Simples Nacional em Bento Gonçalves?",
+      "expect": "refusal",
+      "status": "refused",
+      "passed": true,
+      "failures": [],
+      "answer": "Encontrei trechos relacionados, mas a resposta não apontou nenhum deles, então não posso garantir que ela vem dos documentos.",
+      "refusalKind": "answer-not-cited",
+      "reason": "a resposta não citou nenhum trecho",
+      "rejectedDraft": "Não encontrei a informação nos documentos.",
+      "audit": null,
+      "citations": []
+    }
+  ]
+}

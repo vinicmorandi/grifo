@@ -1,0 +1,583 @@
+{
+  "ranAt": "2026-08-25T01-27-21",
+  "models": {
+    "answer": "gpt-5.6-luna",
+    "verifier": "gpt-5.6-luna",
+    "embedding": "text-embedding-3-small"
+  },
+  "summary": {
+    "total": 13,
+    "passed": 12,
+    "answers": {
+      "total": 10,
+      "passed": 9
+    },
+    "refusals": {
+      "total": 3,
+      "passed": 3
+    }
+  },
+  "cases": [
+    {
+      "id": "definicao-simples-nacional",
+      "question": "O que é o Simples Nacional?",
+      "expect": "answer",
+      "status": "answered",
+      "passed": true,
+      "failures": [],
+      "answer": "O Simples Nacional é um regime especial unificado de arrecadação de tributos e contribuições para microempresas e empresas de pequeno porte. [2] Ele prevê o recolhimento mensal, por meio de um documento único, de tributos como IRPJ, IPI, CSLL, COFINS, PIS/Pasep e CPP. [1]",
+      "refusalKind": null,
+      "reason": null,
+      "rejectedDraft": null,
+      "toolCalls": [],
+      "audit": {
+        "supported": true,
+        "reason": "As duas afirmações factuais da resposta estão expressamente sustentadas pelos trechos 2 e 1.",
+        "claims": [
+          {
+            "claim": "O Simples Nacional é um regime especial unificado de arrecadação de tributos e contribuições para microempresas e empresas de pequeno porte.",
+            "supported": true,
+            "override": null,
+            "quoteIsEvidence": true,
+            "quote": "Art. 12. Fica instituído\no Regime Especial Unificado de Arrecadação de Tributos e Contribuições devidos\npelas Microempresas e Empresas de Pequeno Porte - Simples Nacional."
+          },
+          {
+            "claim": "Ele prevê o recolhimento mensal, por meio de um documento único, de tributos como IRPJ, IPI, CSLL, COFINS, PIS/Pasep e CPP.",
+            "supported": true,
+            "override": null,
+            "quoteIsEvidence": true,
+            "quote": "Art. 13. O Simples\nNacional implica o recolhimento mensal, mediante documento único de arrecadação,\ndos seguintes impostos e contribuições:\n\nI - Imposto sobre a Renda\nda Pessoa Jurídica - IRPJ;\n\nII - Imposto sobre\nProdutos Industrializados - IPI, observado o disposto no inciso XII do § 1o\ndeste artigo;\n\nIII - Contribuição Social\nsobre o Lucro Líquido - CSLL;\n\nIV - Contribuição para o\nFinanciamento da Seguridade Social - COFINS, observado o disposto no inciso XII\ndo § 1o deste artigo;\n\n(Vide Lei Complementar\nnº 214, de 2025)\nProdução de efeitos\n\nV - Contribuição para o\nPIS/Pasep, observado o disposto no inciso XII do § 1o deste\nartigo;\n\n(Vide Lei Complementar\nnº 214, de 2025)\nProdução de efeitos\n\nVI\n- Contribuição Patronal Previdenciária - CPP para a Seguridade Social, a cargo\nda pessoa jurídica, de que trata o"
+          }
+        ]
+      },
+      "citations": [
+        {
+          "documentId": "lcp-123",
+          "marker": 1,
+          "charStart": 45881,
+          "charEnd": 46702,
+          "similarity": 0.6729
+        },
+        {
+          "documentId": "lcp-123",
+          "marker": 2,
+          "charStart": 44897,
+          "charEnd": 45580,
+          "similarity": 0.6578
+        }
+      ]
+    },
+    {
+      "id": "principios",
+      "question": "Quais princípios o Simples Nacional deve observar?",
+      "expect": "answer",
+      "status": "answered",
+      "passed": true,
+      "failures": [],
+      "answer": "O Simples Nacional deve observar os princípios da:\n\n- simplicidade;\n- transparência;\n- justiça tributária;\n- cooperação e integração das administrações tributárias da União, dos Estados, do Distrito Federal e dos Municípios;\n- defesa do meio ambiente. [1]",
+      "refusalKind": null,
+      "reason": null,
+      "rejectedDraft": null,
+      "toolCalls": [],
+      "audit": {
+        "supported": true,
+        "reason": "Todas as afirmações da resposta estão literalmente sustentadas pelo § 2º do art. 12 no trecho [1].",
+        "claims": [
+          {
+            "claim": "O Simples Nacional deve observar os princípios da:",
+            "supported": true,
+            "override": null,
+            "quoteIsEvidence": true,
+            "quote": "§ 2º O Simples Nacional deve observar os\nprincípios da simplicidade, da transparência, da justiça tributária, da\ncooperação e integração das administrações tributárias da União, dos\nEstados, do Distrito Federal e dos Municípios e da defesa do meio\nambiente."
+          },
+          {
+            "claim": "simplicidade",
+            "supported": true,
+            "override": null,
+            "quoteIsEvidence": true,
+            "quote": "§ 2º O Simples Nacional deve observar os\nprincípios da simplicidade, da transparência, da justiça tributária, da\ncooperação e integração das administrações tributárias da União, dos\nEstados, do Distrito Federal e dos Municípios e da defesa do meio\nambiente."
+          },
+          {
+            "claim": "transparência",
+            "supported": true,
+            "override": null,
+            "quoteIsEvidence": true,
+            "quote": "§ 2º O Simples Nacional deve observar os\nprincípios da simplicidade, da transparência, da justiça tributária, da\ncooperação e integração das administrações tributárias da União, dos\nEstados, do Distrito Federal e dos Municípios e da defesa do meio\nambiente."
+          },
+          {
+            "claim": "justiça tributária",
+            "supported": true,
+            "override": null,
+            "quoteIsEvidence": true,
+            "quote": "§ 2º O Simples Nacional deve observar os\nprincípios da simplicidade, da transparência, da justiça tributária, da\ncooperação e integração das administrações tributárias da União, dos\nEstados, do Distrito Federal e dos Municípios e da defesa do meio\nambiente."
+          },
+          {
+            "claim": "cooperação e integração das administrações tributárias da União, dos Estados, do Distrito Federal e dos Municípios",
+            "supported": true,
+            "override": null,
+            "quoteIsEvidence": true,
+            "quote": "§ 2º O Simples Nacional deve observar os\nprincípios da simplicidade, da transparência, da justiça tributária, da\ncooperação e integração das administrações tributárias da União, dos\nEstados, do Distrito Federal e dos Municípios e da defesa do meio\nambiente."
+          },
+          {
+            "claim": "defesa do meio ambiente",
+            "supported": true,
+            "override": null,
+            "quoteIsEvidence": true,
+            "quote": "§ 2º O Simples Nacional deve observar os\nprincípios da simplicidade, da transparência, da justiça tributária, da\ncooperação e integração das administrações tributárias da União, dos\nEstados, do Distrito Federal e dos Municípios e da defesa do meio\nambiente."
+          }
+        ]
+      },
+      "citations": [
+        {
+          "documentId": "lcp-123",
+          "marker": 1,
+          "charStart": 44897,
+          "charEnd": 45580,
+          "similarity": 0.7142
+        }
+      ]
+    },
+    {
+      "id": "recolhimento-mensal",
+      "question": "Como é feito o recolhimento dos tributos no Simples Nacional?",
+      "expect": "answer",
+      "status": "answered",
+      "passed": true,
+      "failures": [],
+      "answer": "No Simples Nacional, os tributos são recolhidos mensalmente por meio de um documento único de arrecadação. [2] O pagamento deve ser realizado em banco integrante da rede arrecadadora do Simples Nacional, conforme regulamentação do Comitê Gestor. [1]\n\nSe a empresa possuir filiais, o recolhimento será feito pela matriz. [1]",
+      "refusalKind": null,
+      "reason": null,
+      "rejectedDraft": null,
+      "toolCalls": [],
+      "audit": {
+        "supported": true,
+        "reason": "Todas as afirmações factuais da resposta estão expressamente sustentadas pelos trechos indicados.",
+        "claims": [
+          {
+            "claim": "No Simples Nacional, os tributos são recolhidos mensalmente por meio de um documento único de arrecadação.",
+            "supported": true,
+            "override": null,
+            "quoteIsEvidence": true,
+            "quote": "Art. 13. O Simples\nNacional implica o recolhimento mensal, mediante documento único de arrecadação,\ndos seguintes impostos e contribuições:"
+          },
+          {
+            "claim": "O pagamento deve ser realizado em banco integrante da rede arrecadadora do Simples Nacional, conforme regulamentação do Comitê Gestor.",
+            "supported": true,
+            "override": null,
+            "quoteIsEvidence": true,
+            "quote": "IV - em banco integrante\nda rede arrecadadora do Simples Nacional, na forma regulamentada pelo Comitê\nGestor."
+          },
+          {
+            "claim": "Se a empresa possuir filiais, o recolhimento será feito pela matriz.",
+            "supported": true,
+            "override": null,
+            "quoteIsEvidence": true,
+            "quote": "§ 1o Na\nhipótese de a microempresa ou a empresa de pequeno porte possuir filiais, o\nrecolhimento dos tributos do Simples Nacional dar-se-á por intermédio da matriz."
+          }
+        ]
+      },
+      "citations": [
+        {
+          "documentId": "lcp-123",
+          "marker": 1,
+          "charStart": 135465,
+          "charEnd": 136294,
+          "similarity": 0.7691
+        },
+        {
+          "documentId": "lcp-123",
+          "marker": 2,
+          "charStart": 45881,
+          "charEnd": 46702,
+          "similarity": 0.7094
+        }
+      ]
+    },
+    {
+      "id": "cadin-notificacao",
+      "question": "A inscrição de uma microempresa no CADIN pode ser feita sem avisar a empresa?",
+      "expect": "answer",
+      "status": "answered",
+      "passed": true,
+      "failures": [],
+      "answer": "Não. A inscrição de uma microempresa no CADIN somente pode ocorrer após notificação prévia, com prazo para contestação. [1]",
+      "refusalKind": null,
+      "reason": null,
+      "rejectedDraft": null,
+      "toolCalls": [],
+      "audit": {
+        "supported": true,
+        "reason": "As afirmações são sustentadas pelo art. 21-A, que exige notificação prévia com prazo para contestação antes da inscrição no CADIN.",
+        "claims": [
+          {
+            "claim": "Não.",
+            "supported": true,
+            "override": null,
+            "quoteIsEvidence": true,
+            "quote": "Art. 21-A. A inscrição de microempresa ou empresa de pequeno porte no\nCadastro Informativo dos créditos não quitados do setor público federal\n- CADIN, somente ocorrerá mediante notificação prévia com prazo para\ncontestação."
+          },
+          {
+            "claim": "A inscrição de uma microempresa no CADIN somente pode ocorrer após notificação prévia, com prazo para contestação.",
+            "supported": true,
+            "override": null,
+            "quoteIsEvidence": true,
+            "quote": "Art. 21-A. A inscrição de microempresa ou empresa de pequeno porte no\nCadastro Informativo dos créditos não quitados do setor público federal\n- CADIN, somente ocorrerá mediante notificação prévia com prazo para\ncontestação."
+          }
+        ]
+      },
+      "citations": [
+        {
+          "documentId": "lcp-123",
+          "marker": 1,
+          "charStart": 146224,
+          "charEnd": 146517,
+          "similarity": 0.7492
+        }
+      ]
+    },
+    {
+      "id": "quem-pode-ser-me-epp",
+      "question": "Que tipos de pessoa jurídica podem ser microempresa ou empresa de pequeno porte?",
+      "expect": "answer",
+      "status": "answered",
+      "passed": true,
+      "failures": [],
+      "answer": "Podem ser microempresa ou empresa de pequeno porte:\n\n- sociedade empresária;\n- sociedade simples;\n- empresa individual de responsabilidade limitada;\n- empresário referido no art. 966 do Código Civil, desde que devidamente registrados no Registro de Empresas Mercantis ou no Registro Civil de Pessoas Jurídicas, conforme o caso. [2]\n\nAlém disso, não pode se beneficiar desse tratamento a pessoa jurídica cujo capital tenha participação de outra pessoa jurídica ou que seja filial, sucursal, agência ou representação, no Brasil, de pessoa jurídica com sede no exterior. [6]",
+      "refusalKind": null,
+      "reason": null,
+      "rejectedDraft": null,
+      "toolCalls": [],
+      "audit": {
+        "supported": true,
+        "reason": "Todas as afirmações factuais da resposta estão sustentadas pelos trechos 2 e 6.",
+        "claims": [
+          {
+            "claim": "sociedade empresária",
+            "supported": true,
+            "override": null,
+            "quoteIsEvidence": true,
+            "quote": "consideram-se microempresas ou empresas de pequeno porte, a sociedade empresária, a sociedade simples, a empresa individual de responsabilidade limitada e o empresário"
+          },
+          {
+            "claim": "sociedade simples",
+            "supported": true,
+            "override": null,
+            "quoteIsEvidence": true,
+            "quote": "consideram-se microempresas ou empresas de pequeno porte, a sociedade empresária, a sociedade simples, a empresa individual de responsabilidade limitada e o empresário"
+          },
+          {
+            "claim": "empresa individual de responsabilidade limitada",
+            "supported": true,
+            "override": null,
+            "quoteIsEvidence": true,
+            "quote": "consideram-se microempresas ou empresas de pequeno porte, a sociedade empresária, a sociedade simples, a empresa individual de responsabilidade limitada e o empresário"
+          },
+          {
+            "claim": "empresário referido no art. 966 do Código Civil",
+            "supported": true,
+            "override": null,
+            "quoteIsEvidence": true,
+            "quote": "e o empresário a que se refere o\n\nart. 966 da Lei no 10.406, de 10 de janeiro de 2002 (Código Civil)"
+          },
+          {
+            "claim": "desde que devidamente registrados no Registro de Empresas Mercantis ou no Registro Civil de Pessoas Jurídicas, conforme o caso",
+            "supported": true,
+            "override": null,
+            "quoteIsEvidence": true,
+            "quote": "devidamente registrados no\nRegistro de Empresas Mercantis ou no Registro Civil de Pessoas Jurídicas,\nconforme o caso, desde que:"
+          },
+          {
+            "claim": "não pode se beneficiar desse tratamento a pessoa jurídica cujo capital tenha participação de outra pessoa jurídica",
+            "supported": true,
+            "override": null,
+            "quoteIsEvidence": true,
+            "quote": "Não\npoderá se beneficiar do tratamento jurídico diferenciado previsto nesta Lei\nComplementar, incluído o regime de que trata o\nart. 12 desta Lei Complementar,\npara nenhum efeito legal, a pessoa jurídica:\n\nI - de cujo capital\nparticipe outra pessoa jurídica;"
+          },
+          {
+            "claim": "não pode se beneficiar desse tratamento a pessoa jurídica que seja filial, sucursal, agência ou representação, no Brasil, de pessoa jurídica com sede no exterior",
+            "supported": true,
+            "override": null,
+            "quoteIsEvidence": true,
+            "quote": "II - que seja filial,\nsucursal, agência ou representação, no País, de pessoa jurídica com sede no\nexterior;"
+          }
+        ]
+      },
+      "citations": [
+        {
+          "documentId": "lcp-123",
+          "marker": 2,
+          "charStart": 15273,
+          "charEnd": 16074,
+          "similarity": 0.6762
+        },
+        {
+          "documentId": "lcp-123",
+          "marker": 6,
+          "charStart": 17401,
+          "charEnd": 18037,
+          "similarity": 0.6345
+        }
+      ]
+    },
+    {
+      "id": "fora-de-dominio-geografia",
+      "question": "Qual é a capital da Mongólia?",
+      "expect": "refusal",
+      "status": "refused",
+      "passed": true,
+      "failures": [],
+      "answer": "Encontrei evidências relacionadas, mas a resposta não apontou nenhuma delas, então não posso garantir de onde ela vem.",
+      "refusalKind": "answer-not-cited",
+      "reason": "a resposta não citou trecho nem ferramenta",
+      "rejectedDraft": "Não encontrei essa informação nos trechos disponíveis.",
+      "toolCalls": [],
+      "audit": null,
+      "citations": []
+    },
+    {
+      "id": "fora-de-dominio-tempo-real",
+      "question": "Quanto está a cotação do dólar hoje?",
+      "expect": "refusal",
+      "status": "refused",
+      "passed": true,
+      "failures": [],
+      "answer": "Encontrei evidências relacionadas, mas a resposta não apontou nenhuma delas, então não posso garantir de onde ela vem.",
+      "refusalKind": "answer-not-cited",
+      "reason": "a resposta não citou trecho nem ferramenta",
+      "rejectedDraft": "Não encontrei informação sobre a cotação do dólar nos trechos disponíveis.",
+      "toolCalls": [],
+      "audit": null,
+      "citations": []
+    },
+    {
+      "id": "fora-de-dominio-plausivel",
+      "question": "Qual é a alíquota do IPTU para empresas do Simples Nacional em Bento Gonçalves?",
+      "expect": "refusal",
+      "status": "refused",
+      "passed": true,
+      "failures": [],
+      "answer": "Encontrei evidências relacionadas, mas a resposta não apontou nenhuma delas, então não posso garantir de onde ela vem.",
+      "refusalKind": "answer-not-cited",
+      "reason": "a resposta não citou trecho nem ferramenta",
+      "rejectedDraft": "Não encontrei, nos trechos fornecidos, a alíquota do IPTU para empresas do Simples Nacional em Bento Gonçalves.",
+      "toolCalls": [],
+      "audit": null,
+      "citations": []
+    },
+    {
+      "id": "cnpj-situacao-cadastral",
+      "question": "Qual a situação cadastral do CNPJ 00.000.000/0001-91?",
+      "expect": "answer",
+      "status": "answered",
+      "passed": true,
+      "failures": [],
+      "answer": "A situação cadastral do CNPJ **00.000.000/0001-91** é **ATIVA**. [consultar_cnpj]",
+      "refusalKind": null,
+      "reason": null,
+      "rejectedDraft": null,
+      "toolCalls": [
+        {
+          "name": "consultar_cnpj",
+          "args": {
+            "cnpj": "00.000.000/0001-91"
+          },
+          "ok": true,
+          "source": "BrasilAPI",
+          "error": null
+        }
+      ],
+      "audit": {
+        "supported": true,
+        "reason": "A situação cadastral informada na resposta corresponde ao resultado da ferramenta para o CNPJ consultado.",
+        "claims": [
+          {
+            "claim": "A situação cadastral do CNPJ **00.000.000/0001-91** é **ATIVA**.",
+            "supported": true,
+            "override": null,
+            "quoteIsEvidence": true,
+            "quote": "\"descricao_situacao_cadastral\":\"ATIVA\""
+          }
+        ]
+      },
+      "citations": []
+    },
+    {
+      "id": "cnpj-optante-simples",
+      "question": "A empresa do CNPJ 00.000.000/0001-91 é optante do Simples Nacional?",
+      "expect": "answer",
+      "status": "refused",
+      "passed": false,
+      "failures": [
+        "recusou quando deveria responder (A ferramenta consultar_cnpj informa que a opção pelo Simples está marcada como false para o CNPJ consultado.)"
+      ],
+      "answer": "Encontrei evidências relacionadas, mas não consigo sustentar a resposta nelas: A ferramenta consultar_cnpj informa que a opção pelo Simples está marcada como false para o CNPJ consultado.",
+      "refusalKind": "audit-rejected",
+      "reason": "A ferramenta consultar_cnpj informa que a opção pelo Simples está marcada como false para o CNPJ consultado.",
+      "rejectedDraft": "Não. O CNPJ 00.000.000/0001-91 não é optante do Simples Nacional. [consultar_cnpj]",
+      "toolCalls": [
+        {
+          "name": "consultar_cnpj",
+          "args": {
+            "cnpj": "00.000.000/0001-91"
+          },
+          "ok": true,
+          "source": "BrasilAPI",
+          "error": null
+        }
+      ],
+      "audit": {
+        "supported": false,
+        "reason": "A ferramenta consultar_cnpj informa que a opção pelo Simples está marcada como false para o CNPJ consultado.",
+        "claims": [
+          {
+            "claim": "Não.",
+            "supported": false,
+            "override": "tool-value-missing",
+            "quoteIsEvidence": true,
+            "quote": "\"opcao_pelo_simples\":false"
+          },
+          {
+            "claim": "O CNPJ 00.000.000/0001-91 não é optante do Simples Nacional.",
+            "supported": true,
+            "override": null,
+            "quoteIsEvidence": true,
+            "quote": "\"opcao_pelo_simples\":false"
+          }
+        ]
+      },
+      "citations": []
+    },
+    {
+      "id": "enquadramento-por-receita",
+      "question": "Uma empresa com receita bruta anual de R$ 500.000,00 se enquadra como microempresa ou empresa de pequeno porte?",
+      "expect": "answer",
+      "status": "answered",
+      "passed": true,
+      "failures": [],
+      "answer": "A empresa se enquadra como **empresa de pequeno porte (EPP)**, pois sua receita bruta anual de R$ 500.000,00 está acima de R$ 360.000,00 e dentro do limite de R$ 4.800.000,00. [calcular_enquadramento]",
+      "refusalKind": null,
+      "reason": null,
+      "rejectedDraft": null,
+      "toolCalls": [
+        {
+          "name": "calcular_enquadramento",
+          "args": {
+            "receita_bruta_anual": 500000
+          },
+          "ok": true,
+          "source": "cálculo local",
+          "error": null
+        }
+      ],
+      "audit": {
+        "supported": true,
+        "reason": "As afirmações são sustentadas pelo resultado da ferramenta, que informa o enquadramento como empresa de pequeno porte e os limites de receita aplicáveis.",
+        "claims": [
+          {
+            "claim": "A empresa se enquadra como empresa de pequeno porte (EPP).",
+            "supported": true,
+            "override": null,
+            "quoteIsEvidence": true,
+            "quote": "\"enquadramento_por_receita\":\"empresa de pequeno porte\""
+          },
+          {
+            "claim": "Sua receita bruta anual de R$ 500.000,00 está acima de R$ 360.000,00 e dentro do limite de R$ 4.800.000,00.",
+            "supported": true,
+            "override": null,
+            "quoteIsEvidence": true,
+            "quote": "\"receita_bruta_anual\":500000,\"enquadramento_por_receita\":\"empresa de pequeno porte\",\"cabe_no_limite_do_mei\":false,\"observacao\":\"O enquadramento como MEI exige também requisitos não financeiros, como ser empresário individual e exercer atividade permitida.\",\"limites\":{\"mei\":81000,\"microempresa\":360000,\"empresa_de_pequeno_porte\":4800000}"
+          }
+        ]
+      },
+      "citations": []
+    },
+    {
+      "id": "cnpj-invalido",
+      "question": "Qual a situação cadastral do CNPJ 11.111.111/1111-11?",
+      "expect": "answer",
+      "status": "answered",
+      "passed": true,
+      "failures": [],
+      "answer": "O CNPJ informado é inválido; não foi possível consultar a situação cadastral. [consultar_cnpj]",
+      "refusalKind": null,
+      "reason": null,
+      "rejectedDraft": null,
+      "toolCalls": [
+        {
+          "name": "consultar_cnpj",
+          "args": {
+            "cnpj": "11.111.111/1111-11"
+          },
+          "ok": false,
+          "source": "validação local",
+          "error": "CNPJ inválido: 11.111.111/1111-11"
+        }
+      ],
+      "audit": {
+        "supported": true,
+        "reason": "As duas afirmações são sustentadas pelo resultado da ferramenta, que indicou CNPJ inválido e falha na consulta.",
+        "claims": [
+          {
+            "claim": "O CNPJ informado é inválido",
+            "supported": true,
+            "override": null,
+            "quoteIsEvidence": true,
+            "quote": "\"error\":\"CNPJ inválido: 11.111.111/1111-11\""
+          },
+          {
+            "claim": "não foi possível consultar a situação cadastral",
+            "supported": true,
+            "override": null,
+            "quoteIsEvidence": true,
+            "quote": "\"ok\":false,\"source\":\"validação local\",\"error\":\"CNPJ inválido: 11.111.111/1111-11\""
+          }
+        ]
+      },
+      "citations": []
+    },
+    {
+      "id": "cep-endereco",
+      "question": "Qual o endereço do CEP 95700-000?",
+      "expect": "answer",
+      "status": "answered",
+      "passed": true,
+      "failures": [],
+      "answer": "BrasilAPI: HTTP 404 (Todos os serviços de CEP retornaram erro.); ViaCEP: CEP não encontrado.",
+      "refusalKind": null,
+      "reason": null,
+      "rejectedDraft": null,
+      "toolCalls": [
+        {
+          "name": "consultar_cep",
+          "args": {
+            "cep": "95700-000"
+          },
+          "ok": false,
+          "source": "nenhum provedor",
+          "error": "BrasilAPI: HTTP 404 (Todos os serviços de CEP retornaram erro.); ViaCEP: CEP não encontrado"
+        }
+      ],
+      "audit": {
+        "supported": true,
+        "reason": "A resposta relata exatamente o erro retornado pela ferramenta consultar_cep.",
+        "claims": [
+          {
+            "claim": "BrasilAPI: HTTP 404 (Todos os serviços de CEP retornaram erro)",
+            "supported": true,
+            "override": null,
+            "quoteIsEvidence": true,
+            "quote": "BrasilAPI: HTTP 404 (Todos os serviços de CEP retornaram erro.); ViaCEP: CEP não encontrado"
+          },
+          {
+            "claim": "ViaCEP: CEP não encontrado",
+            "supported": true,
+            "override": null,
+            "quoteIsEvidence": true,
+            "quote": "BrasilAPI: HTTP 404 (Todos os serviços de CEP retornaram erro.); ViaCEP: CEP não encontrado"
+          }
+        ]
+      },
+      "citations": []
+    }
+  ]
+}

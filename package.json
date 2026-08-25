@@ -8,6 +8,20 @@
     "node": ">=22"
   },
   "scripts": {
-    "test": "node --test"
+    "test": "node --test test/*.test.ts",
+    "typecheck": "tsc --noEmit",
+    "ingest": "node --env-file-if-exists=.env src/cli/ingest.ts",
+    "ask": "node --env-file-if-exists=.env src/cli/ask.ts",
+    "eval": "node --env-file-if-exists=.env eval/run.ts",
+    "serve": "node --env-file-if-exists=.env src/cli/serve.ts"
+  },
+  "dependencies": {
+    "openai": "^7.5.0",
+    "pg": "^8.23.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.2.0",
+    "@types/pg": "^8.23.1",
+    "typescript": "^7.0.2"
   }
 }

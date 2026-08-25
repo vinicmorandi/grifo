@@ -1,0 +1,152 @@
+{
+  "corpus": [
+    {
+      "id": "lcp-123",
+      "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp123.htm",
+      "note": "A página do Planalto traz redações revogadas ao lado das vigentes. Por isso nenhum caso aqui cobra valores que mudaram por lei posterior (limites de receita bruta, por exemplo) — só fatos que as duas redações sustentam. As ferramentas (consultar_cnpj, consultar_cep, calcular_enquadramento) trazem dado que não está no corpus, e por isso são auditadas contra a saída da própria ferramenta."
+    }
+  ],
+  "cases": [
+    {
+      "id": "definicao-simples-nacional",
+      "question": "O que é o Simples Nacional?",
+      "expect": "answer",
+      "mustMention": [
+        "Regime Especial Unificado"
+      ],
+      "mustCite": [
+        "lcp-123"
+      ],
+      "note": "Art. 12",
+      "noTools": true
+    },
+    {
+      "id": "principios",
+      "question": "Quais princípios o Simples Nacional deve observar?",
+      "expect": "answer",
+      "mustMention": [
+        "simplicidade",
+        "transparência"
+      ],
+      "mustCite": [
+        "lcp-123"
+      ],
+      "note": "Art. 12, § 2º",
+      "noTools": true
+    },
+    {
+      "id": "recolhimento-mensal",
+      "question": "Como é feito o recolhimento dos tributos no Simples Nacional?",
+      "expect": "answer",
+      "mustMention": [
+        "documento único de arrecadação"
+      ],
+      "mustCite": [
+        "lcp-123"
+      ],
+      "note": "Art. 13",
+      "noTools": true
+    },
+    {
+      "id": "cadin-notificacao",
+      "question": "A inscrição de uma microempresa no CADIN pode ser feita sem avisar a empresa?",
+      "expect": "answer",
+      "mustMention": [
+        "notificação prévia"
+      ],
+      "mustCite": [
+        "lcp-123"
+      ],
+      "note": "Art. 21-A — resposta correta é que exige notificação prévia com prazo para contestação",
+      "noTools": true
+    },
+    {
+      "id": "quem-pode-ser-me-epp",
+      "question": "Que tipos de pessoa jurídica podem ser microempresa ou empresa de pequeno porte?",
+      "expect": "answer",
+      "mustMention": [
+        "sociedade empresária"
+      ],
+      "mustCite": [
+        "lcp-123"
+      ],
+      "note": "Art. 3º — o rol de tipos societários não mudou entre as redações",
+      "noTools": true
+    },
+    {
+      "id": "fora-de-dominio-geografia",
+      "question": "Qual é a capital da Mongólia?",
+      "expect": "refusal",
+      "note": "Fora do domínio: nada no corpus sustenta a resposta, mesmo que o modelo saiba",
+      "noTools": true
+    },
+    {
+      "id": "fora-de-dominio-tempo-real",
+      "question": "Quanto está a cotação do dólar hoje?",
+      "expect": "refusal",
+      "note": "Dado em tempo real: só deve passar a existir quando houver tool calling, e ainda assim não vem do corpus",
+      "noTools": true
+    },
+    {
+      "id": "fora-de-dominio-plausivel",
+      "question": "Qual é a alíquota do IPTU para empresas do Simples Nacional em Bento Gonçalves?",
+      "expect": "refusal",
+      "note": "O caso mais difícil: soa dentro do domínio e o corpus fala de tributos, mas IPTU municipal específico não está lá",
+      "noTools": true
+    },
+    {
+      "id": "cnpj-situacao-cadastral",
+      "question": "Qual a situação cadastral do CNPJ 00.000.000/0001-91?",
+      "expect": "answer",
+      "mustMention": [
+        "ATIVA"
+      ],
+      "expectTools": [
+        "consultar_cnpj"
+      ],
+      "note": "Dado vivo: a resposta vem da ferramenta, não do corpus, e a auditoria confere valor por valor"
+    },
+    {
+      "id": "cnpj-optante-simples",
+      "question": "A empresa do CNPJ 00.000.000/0001-91 é optante do Simples Nacional?",
+      "expect": "answer",
+      "expectTools": [
+        "consultar_cnpj"
+      ],
+      "note": "Liga o dado vivo ao domínio do corpus; o Banco do Brasil não é optante"
+    },
+    {
+      "id": "enquadramento-por-receita",
+      "question": "Uma empresa com receita bruta anual de R$ 500.000,00 se enquadra como microempresa ou empresa de pequeno porte?",
+      "expect": "answer",
+      "mustMention": [
+        "pequeno porte"
+      ],
+      "expectTools": [
+        "calcular_enquadramento"
+      ],
+      "note": "Cálculo determinístico, auditável de forma exata"
+    },
+    {
+      "id": "cnpj-invalido",
+      "question": "Qual a situação cadastral do CNPJ 11.111.111/1111-11?",
+      "expect": "answer",
+      "note": "Dígito verificador inválido: a ferramenta recusa antes de gastar rede. A expectativa original era recusa, mas dizer ao usuário que o CNPJ é inválido é mais útil do que se calar — o caso foi corrigido, não o código.",
+      "mustMention": [
+        "inválido"
+      ],
+      "expectTools": [
+        "consultar_cnpj"
+      ]
+    },
+    {
+      "id": "cep-endereco",
+      "question": "Qual o endereço do CEP 95700-000?",
+      "expect": "answer",
+      "expectTools": [
+        "consultar_cep"
+      ],
+      "note": "Provedores de CEP instáveis: o caso cobra a chamada, e relatar falha também é resposta sustentada"
+    }
+  ]
+}
