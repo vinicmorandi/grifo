@@ -9,6 +9,13 @@ The name comes from *"grifo nosso"* — the phrase Brazilian legal and academic
 texts append to a quote when the emphasis is theirs. Citing the exact
 highlighted passage is this project's whole point.
 
+![grifo demo](docs/demo.gif)
+
+*A law question answered with expandable sources and a claim-by-claim audit; a
+live CNPJ lookup with the tool call and its payload in the open; and a
+plausible-sounding question the corpus cannot answer being refused instead of
+guessed.*
+
 > **Status:** there is a chat UI, retrieval and tool calling work end to end, and
 > the eval is at **13 of 13 on two different model families** (gpt-4o-mini and
 > gpt-5.6-luna) — ten answers and three refusals, with tool precision scored both
