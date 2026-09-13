@@ -2,7 +2,7 @@ import { chunkDocument } from '../chunk.ts';
 import { loadConfig } from '../config.ts';
 import { createPool, replaceChunks, upsertDocument, type EmbeddedChunk } from '../db.ts';
 import { loadFromFile, loadFromUrl } from '../loaders.ts';
-import { createClient, createEmbedder } from '../openai.ts';
+import { createClient, createEmbedder } from '../gemini.ts';
 import { countSuperseded, markSupersededVersions } from '../versions.ts';
 
 const EMBEDDING_BATCH = 64;

@@ -1,7 +1,7 @@
 import { ask } from '../answer.ts';
 import { loadConfig } from '../config.ts';
 import { createPool, searchChunks } from '../db.ts';
-import { createChatModel, createClient, createEmbedder } from '../openai.ts';
+import { createChatModel, createClient, createEmbedder } from '../gemini.ts';
 import { createGrifoServer } from '../server.ts';
 import { TOOLS } from '../tools.ts';
 

@@ -4,11 +4,11 @@ import test from 'node:test';
 import type OpenAI from 'openai';
 
 import type { Config } from '../src/config.ts';
-import { createChatModel } from '../src/openai.ts';
+import { createChatModel } from '../src/gemini.ts';
 
 const config: Config = {
   databaseUrl: 'postgres://x',
-  openaiApiKey: 'test',
+  geminiApiKey: 'test',
   embeddingModel: 'text-embedding-3-small',
   answerModel: 'gpt-luna-fake',
   verifierModel: 'gpt-luna-fake',

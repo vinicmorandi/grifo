@@ -12,8 +12,18 @@ import type {
   ToolCallRequest,
 } from './ports.ts';
 
+/** Gemini's OpenAI-compatible endpoint, so this SDK and the ports stay as they are. */
+const GEMINI_BASE_URL = 'https://generativelanguage.googleapis.com/v1beta/openai/';
+
+/**
+ * gemini-embedding-001 returns 3072 dimensions by default, and `chunks.embedding`
+ * is `vector(1536)` (db/init.sql). Changing this number means migrating the
+ * column and the HNSW index, and reingesting every document.
+ */
+const EMBEDDING_DIMENSIONS = 1536;
+
 export function createClient(config: Config): OpenAI {
-  return new OpenAI({ apiKey: config.openaiApiKey });
+  return new OpenAI({ apiKey: config.geminiApiKey, baseURL: GEMINI_BASE_URL });
 }
 
 export function createEmbedder(client: OpenAI, config: Config): Embedder {
@@ -24,6 +34,7 @@ export function createEmbedder(client: OpenAI, config: Config): Embedder {
       const response = await client.embeddings.create({
         model: config.embeddingModel,
         input: texts,
+        dimensions: EMBEDDING_DIMENSIONS,
       });
 
       // The API preserves input order, but sorting by index costs nothing and
@@ -39,6 +50,8 @@ export function createEmbedder(client: OpenAI, config: Config): Embedder {
  * Not every model accepts the same parameters. Measured against gpt-5.6-luna:
  * `temperature: 0` is rejected outright, and function tools are rejected unless
  * `reasoning_effort` is 'none' — while gpt-4o-mini accepts everything as is.
+ * Gemini accepts both, so this path stays quiet there; it is kept because the
+ * restriction is a property of the model, not of the provider.
  *
  * Rather than hardcoding model families, the adapter learns: it sends the
  * preferred parameters, and on the specific 400 that names the offending one it

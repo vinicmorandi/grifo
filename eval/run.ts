@@ -7,7 +7,7 @@ import { loadConfig } from '../src/config.ts';
 import { createPool, searchChunks } from '../src/db.ts';
 import { scoreCase, summarize, type CaseScore, type EvalCase } from '../src/eval.ts';
 import { writeHistory } from './history.ts';
-import { createChatModel, createClient, createEmbedder } from '../src/openai.ts';
+import { createChatModel, createClient, createEmbedder } from '../src/gemini.ts';
 import { TOOLS } from '../src/tools.ts';
 
 const here = dirname(fileURLToPath(import.meta.url));

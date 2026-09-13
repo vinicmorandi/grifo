@@ -153,7 +153,7 @@ money invisibly, so the loop stops at five turns and says it stopped.
 ```bash
 docker compose up -d                      # Postgres with pgvector on :5434
                                           # on an existing volume, apply db/002-versions.sql
-cp .env.example .env                      # then fill in OPENAI_API_KEY
+cp .env.example .env                      # then fill in GEMINI_API_KEY
 npm install
 
 npm run ingest -- https://<página oficial>  # or a local .txt / .md / .html file

@@ -1,24 +1,24 @@
 export interface Config {
   databaseUrl: string;
-  openaiApiKey: string;
+  geminiApiKey: string;
   embeddingModel: string;
   answerModel: string;
   verifierModel: string;
 }
 
 const DEFAULTS = {
-  embeddingModel: 'text-embedding-3-small',
-  answerModel: 'gpt-4o-mini',
-  verifierModel: 'gpt-4o-mini',
+  embeddingModel: 'gemini-embedding-001',
+  answerModel: 'gemini-3.6-flash',
+  verifierModel: 'gemini-3.6-flash',
 } as const;
 
 export function loadConfig(env: NodeJS.ProcessEnv = process.env): Config {
   const databaseUrl = required(env, 'DATABASE_URL');
-  const openaiApiKey = required(env, 'OPENAI_API_KEY');
+  const geminiApiKey = required(env, 'GEMINI_API_KEY');
 
   return {
     databaseUrl,
-    openaiApiKey,
+    geminiApiKey,
     embeddingModel: env.EMBEDDING_MODEL || DEFAULTS.embeddingModel,
     answerModel: env.ANSWER_MODEL || DEFAULTS.answerModel,
     verifierModel: env.VERIFIER_MODEL || env.ANSWER_MODEL || DEFAULTS.verifierModel,
