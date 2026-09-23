@@ -10,12 +10,14 @@
   "scripts": {
     "test": "node --test test/*.test.ts",
     "typecheck": "tsc --noEmit",
-    "ingest": "node --env-file-if-exists=.env src/cli/ingest.ts",
-    "ask": "node --env-file-if-exists=.env src/cli/ask.ts",
+    "ingest": "node --env-file-if-exists=.env --import ./src/instrumentation.ts src/cli/ingest.ts",
+    "ask": "node --env-file-if-exists=.env --import ./src/instrumentation.ts src/cli/ask.ts",
     "eval": "node --env-file-if-exists=.env eval/run.ts",
-    "serve": "node --env-file-if-exists=.env src/cli/serve.ts"
+    "serve": "node --env-file-if-exists=.env --import ./src/instrumentation.ts src/cli/serve.ts"
   },
   "dependencies": {
+    "@opentelemetry/auto-instrumentations-node": "^0.80.0",
+    "@pydantic/logfire-node": "^0.18.25",
     "openai": "^7.5.0",
     "pg": "^8.23.0"
   },

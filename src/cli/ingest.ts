@@ -1,3 +1,5 @@
+import * as logfire from '@pydantic/logfire-node';
+
 import { chunkDocument } from '../chunk.ts';
 import { loadConfig } from '../config.ts';
 import { createPool, replaceChunks, upsertDocument, type EmbeddedChunk } from '../db.ts';
@@ -79,7 +81,10 @@ function parseFlags(args: string[]): { id?: string; title?: string } {
   return overrides;
 }
 
-main().catch((error: unknown) => {
-  console.error(error instanceof Error ? error.message : error);
-  process.exit(1);
-});
+// exitCode instead of exit(), as in ask.ts: queued spans get flushed first.
+main()
+  .catch((error: unknown) => {
+    console.error(error instanceof Error ? error.message : error);
+    process.exitCode = 1;
+  })
+  .finally(() => logfire.shutdown({ timeoutMillis: 5000 }));

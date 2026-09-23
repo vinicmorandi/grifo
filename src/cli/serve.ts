@@ -1,3 +1,5 @@
+import * as logfire from '@pydantic/logfire-node';
+
 import { ask } from '../answer.ts';
 import { loadConfig } from '../config.ts';
 import { createPool, searchChunks } from '../db.ts';
@@ -33,7 +35,9 @@ async function main(): Promise<void> {
 
   const shutdown = (): void => {
     server.close(() => {
-      void pool.end().then(() => process.exit(0));
+      void Promise.all([pool.end(), logfire.shutdown({ timeoutMillis: 5000 })]).then(() =>
+        process.exit(0),
+      );
     });
   };
 

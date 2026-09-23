@@ -1,3 +1,5 @@
+import * as logfire from '@pydantic/logfire-node';
+
 import { ask } from '../answer.ts';
 import { loadConfig } from '../config.ts';
 import { createPool, searchChunks } from '../db.ts';
@@ -60,7 +62,11 @@ async function main(): Promise<void> {
   }
 }
 
-main().catch((error: unknown) => {
-  console.error(error instanceof Error ? error.message : error);
-  process.exit(1);
-});
+// exitCode instead of exit(): exiting on the spot would drop the spans still
+// queued for export, and a failed run is the one whose trace matters most.
+main()
+  .catch((error: unknown) => {
+    console.error(error instanceof Error ? error.message : error);
+    process.exitCode = 1;
+  })
+  .finally(() => logfire.shutdown({ timeoutMillis: 5000 }));
