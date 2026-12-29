@@ -3,208 +3,354 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>grifo</title>
+<title>grifo · perguntas sobre a LC 123/2006 com fonte</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Inter:wght@400;500;600&display=swap" />
 <style>
+  /* Visual de parecer: a resposta é o documento, as fontes ficam na margem e
+     o grifo marca o que cada fonte sustenta. Sem build nem framework. */
   :root {
-    --ink: #16181d;
-    --muted: #6b7280;
-    --line: #e3e6ec;
-    --bg: #f7f8fa;
+    --paper: #fbfaf6;
     --card: #ffffff;
-    --accent: #1f4ed8;
-    --ok: #15803d;
-    --warn: #b45309;
-    --bad: #b91c1c;
+    --ink: #1c1b18;
+    --muted: #5e5a50;
+    --line: #e4e0d6;
+    --line-strong: #cfcabd;
+    --accent: #1f5c4a;
+    --accent-dark: #123a2f;
+    --mark: #f6e58d;
+    --warn: #8a5a00;
+    --warn-bg: #fdf3dc;
+    --bad: #9b2c2c;
+    --serif: "Newsreader", Georgia, "Times New Roman", serif;
+    --sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --mono: ui-monospace, "SF Mono", Consolas, monospace;
   }
 
   * { box-sizing: border-box; }
 
   body {
     margin: 0;
-    background: var(--bg);
+    background: var(--paper);
     color: var(--ink);
-    font: 15px/1.55 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font: 15px/1.55 var(--sans);
   }
 
+  a { color: var(--accent); }
+  a:hover { color: var(--accent-dark); }
+
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  .sr-only {
+    position: absolute; width: 1px; height: 1px; overflow: hidden;
+    clip: rect(0 0 0 0); white-space: nowrap;
+  }
+
+  mark, .logo span {
+    background: var(--mark);
+    color: inherit;
+    padding: 0 2px;
+    border-radius: 2px;
+  }
+
+  /* ---------- cabeçalho ---------- */
   header {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 24px;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px clamp(16px, 4vw, 40px);
     border-bottom: 1px solid var(--line);
-    background: var(--card);
-    padding: 14px 20px;
   }
-
-  header h1 { margin: 0; font-size: 17px; letter-spacing: -0.2px; }
-  header p { margin: 3px 0 0; color: var(--muted); font-size: 13px; }
-
-  main { max-width: 780px; margin: 0 auto; padding: 20px 16px 120px; }
-
-  .turn { margin-bottom: 26px; }
-
-  .question {
-    font-weight: 600;
-    margin-bottom: 10px;
+  .brand { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }
+  .logo {
+    margin: 0;
+    font: 600 28px/1 var(--serif);
+    letter-spacing: -0.5px;
   }
-  .question::before { content: "› "; color: var(--muted); }
-
-  .answer {
-    background: var(--card);
-    border: 1px solid var(--line);
-    border-radius: 10px;
-    padding: 14px 16px;
-    white-space: pre-wrap;
+  .tagline { margin: 0; font-size: 13px; color: var(--muted); }
+  nav { display: flex; gap: 20px; font-size: 14px; align-items: center; }
+  .link-button {
+    font: inherit;
+    color: var(--accent);
+    background: none;
+    border: 0;
+    padding: 0;
+    cursor: pointer;
+    text-decoration: underline;
   }
+  .link-button:hover { color: var(--accent-dark); }
 
-  .answer.refused { border-color: #f0d9a8; background: #fffbf2; }
+  /* ---------- layout ---------- */
+  main {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 40px;
+    width: 100%;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 32px clamp(16px, 4vw, 40px) 180px;
+  }
+  #thread { flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 48px; }
+  aside { flex: 1 1 300px; min-width: 0; }
+  .aside-inner { position: sticky; top: 24px; display: flex; flex-direction: column; gap: 14px; }
 
-  .badge {
-    display: inline-block;
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 0.4px;
+  .eyebrow {
+    margin: 0;
+    font-size: 12px;
+    letter-spacing: 1.2px;
     text-transform: uppercase;
-    padding: 2px 7px;
-    border-radius: 999px;
-    margin-bottom: 9px;
+    color: var(--muted);
   }
-  .badge.ok { background: #e7f6ec; color: var(--ok); }
-  .badge.refused { background: #fdf0dd; color: var(--warn); }
+
+  /* ---------- estado vazio ---------- */
+  .empty { display: flex; flex-direction: column; gap: 16px; max-width: 640px; }
+  .empty h1 {
+    margin: 0;
+    font: 500 clamp(28px, 4vw, 38px)/1.15 var(--serif);
+    letter-spacing: -0.4px;
+  }
+  .empty p { margin: 0; color: var(--muted); font-size: 16px; }
+  .suggestions { display: flex; flex-wrap: wrap; gap: 8px; }
+  .suggestion {
+    font: inherit;
+    font-size: 14px;
+    text-align: left;
+    background: var(--card);
+    color: var(--ink);
+    border: 1px solid var(--line-strong);
+    border-radius: 6px;
+    padding: 8px 12px;
+    cursor: pointer;
+  }
+  .suggestion:hover { border-color: var(--accent); }
+
+  /* ---------- uma rodada ---------- */
+  .turn { display: flex; flex-direction: column; gap: 16px; }
+  .question {
+    margin: -6px 0 0;
+    font: 500 clamp(24px, 3.4vw, 34px)/1.2 var(--serif);
+    letter-spacing: -0.3px;
+  }
 
   .trace {
+    margin: 0;
+    padding: 0;
+    list-style: none;
     color: var(--muted);
     font-size: 13px;
     font-variant-numeric: tabular-nums;
   }
-  .trace div { padding: 2px 0; }
-  .trace .done::before { content: "✓ "; color: var(--ok); }
-  .trace .running::before { content: "· "; }
+  .trace li { padding: 2px 0 2px 20px; position: relative; }
+  .trace li::before { position: absolute; left: 0; }
+  .trace .done::before { content: "✓"; color: var(--accent); }
+  .trace .running::before { content: "…"; }
+  .trace .failed::before { content: "✕"; color: var(--bad); }
+  .trace .tool { font-family: var(--mono); font-size: 12px; }
 
-  .chips { margin: 10px 0 0; display: flex; flex-wrap: wrap; gap: 6px; }
+  .verdict { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 500; }
+  .verdict.ok { color: var(--accent); }
+  .verdict.refused { color: var(--warn); }
+  .verdict svg { flex: none; }
 
-  .chip {
-    font-size: 12px;
-    border: 1px solid var(--line);
-    background: var(--card);
-    border-radius: 999px;
-    padding: 3px 10px;
-    cursor: pointer;
-    font-family: ui-monospace, "SF Mono", Consolas, monospace;
+  .answer {
+    font: 400 20px/1.6 var(--serif);
+    white-space: pre-wrap;
   }
-  .chip.ok { border-color: #bfe3ca; color: var(--ok); }
-  .chip.bad { border-color: #f0c2c2; color: var(--bad); }
+  .answer.refused {
+    background: var(--warn-bg);
+    border-left: 3px solid #e0b35a;
+    padding: 12px 16px;
+    font-size: 18px;
+  }
+  .cite {
+    font: 600 12px/1 var(--sans);
+    color: var(--accent);
+    text-decoration: none;
+    vertical-align: super;
+    padding: 0 1px;
+  }
+  .cite:hover { text-decoration: underline; }
+  .tool-cite {
+    font: 500 11px/1 var(--mono);
+    color: var(--accent);
+    background: #e8f0ec;
+    border-radius: 3px;
+    padding: 2px 5px;
+    vertical-align: 2px;
+  }
 
+  /* ---------- como foi produzida ---------- */
   details {
-    margin-top: 10px;
     border-top: 1px solid var(--line);
-    padding-top: 8px;
-  }
-  details summary {
-    cursor: pointer;
+    padding-top: 12px;
+    font-size: 14px;
     color: var(--muted);
-    font-size: 13px;
   }
+  details summary { cursor: pointer; }
+  details[open] summary { margin-bottom: 8px; }
 
-  .source, .claim, .payload {
-    border-left: 2px solid var(--line);
-    padding: 6px 0 6px 10px;
-    margin: 8px 0;
-    font-size: 13px;
-  }
-  .source .where, .claim .why {
-    color: var(--muted);
-    font-size: 12px;
-    font-family: ui-monospace, "SF Mono", Consolas, monospace;
-  }
-  .source .text { margin-top: 4px; white-space: pre-wrap; }
-
-  .claim.ok { border-left-color: #9ed3b0; }
+  .claim { padding: 8px 0 8px 12px; border-left: 2px solid var(--line); margin: 6px 0; color: var(--ink); }
+  .claim.ok { border-left-color: #9cc7b5; }
   .claim.bad { border-left-color: #e6a3a3; }
-  .claim .quote {
-    font-style: italic;
-    color: var(--muted);
-    margin-top: 3px;
-  }
+  .claim .why { color: var(--muted); font-size: 12px; margin-top: 2px; }
+  .claim .quote { font: italic 15px/1.5 var(--serif); color: var(--muted); margin-top: 4px; }
   .override {
     display: inline-block;
     font-size: 11px;
-    background: #eef1f7;
+    background: #e8f0ec;
+    color: var(--accent);
+    border-radius: 3px;
+    padding: 1px 5px;
+    margin-left: 6px;
+  }
+
+  .tools { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0; }
+  .tool-chip {
+    font: 12px/1.4 var(--mono);
+    border: 1px solid var(--line-strong);
+    background: var(--card);
     color: var(--accent);
     border-radius: 4px;
-    padding: 1px 5px;
-    margin-left: 5px;
+    padding: 3px 8px;
+    cursor: pointer;
   }
-
+  .tool-chip.bad { color: var(--bad); border-color: #e6a3a3; }
   .payload {
-    font-family: ui-monospace, "SF Mono", Consolas, monospace;
+    font: 12px/1.5 var(--mono);
     white-space: pre-wrap;
     word-break: break-word;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 10px 12px;
+    color: var(--ink);
   }
 
+  /* ---------- fontes na margem ---------- */
+  .source {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    scroll-margin-top: 24px;
+  }
+  .source:target, .source.flash { border-color: var(--accent); box-shadow: 0 0 0 2px #cfe3da; }
+  .source-head { display: flex; justify-content: space-between; gap: 10px; font-size: 13px; }
+  .source-head span { color: var(--muted); white-space: nowrap; }
+  .source-text {
+    margin: 0;
+    font: 400 16px/1.5 var(--serif);
+    white-space: pre-wrap;
+    max-height: 16em;
+    overflow: auto;
+  }
+  .source-meta { margin: 0; font-size: 12px; color: var(--muted); }
+  .aside-empty { margin: 0; font-size: 14px; color: var(--muted); }
+
+  /* ---------- pergunta ---------- */
   footer {
     position: fixed;
     bottom: 0; left: 0; right: 0;
-    background: var(--card);
+    background: rgba(251, 250, 246, 0.94);
+    backdrop-filter: blur(6px);
     border-top: 1px solid var(--line);
-    padding: 12px 16px;
+    padding: 14px clamp(16px, 4vw, 40px);
   }
-
-  form { max-width: 780px; margin: 0 auto; display: flex; gap: 8px; }
-
+  form { max-width: 1200px; margin: 0 auto; display: flex; gap: 10px; flex-wrap: wrap; }
   input {
-    flex: 1;
+    flex: 1 1 320px;
     font: inherit;
-    padding: 10px 12px;
-    border: 1px solid var(--line);
-    border-radius: 8px;
-    background: var(--bg);
+    font-size: 16px;
+    padding: 13px 16px;
+    border: 1px solid var(--line-strong);
+    border-radius: 6px;
+    background: var(--card);
+    color: var(--ink);
   }
-  input:focus { outline: 2px solid #c7d4f5; border-color: var(--accent); }
-
-  button {
+  input:focus { outline: 2px solid #cfe3da; border-color: var(--accent); }
+  .ask {
     font: inherit;
     font-weight: 600;
-    padding: 10px 18px;
+    min-height: 48px;
+    padding: 0 22px;
     border: 0;
-    border-radius: 8px;
-    background: var(--accent);
-    color: #fff;
+    border-radius: 6px;
+    background: var(--ink);
+    color: var(--paper);
     cursor: pointer;
   }
-  button:disabled { background: #9fb3e5; cursor: default; }
+  .ask:disabled { opacity: 0.45; cursor: default; }
+  .hint { max-width: 1200px; margin: 6px auto 0; color: var(--muted); font-size: 12px; }
 
-  .hint { max-width: 780px; margin: 6px auto 0; color: var(--muted); font-size: 12px; }
-  .empty { color: var(--muted); }
-  .empty code { background: var(--card); border: 1px solid var(--line); border-radius: 4px; padding: 1px 5px; }
+  @media (max-width: 720px) {
+    .answer { font-size: 18px; }
+    main { gap: 28px; }
+  }
 </style>
 </head>
 <body>
   <header>
-    <h1>grifo</h1>
-    <p>Perguntas sobre a LC 123/2006 e sobre empresas, com a fonte de cada afirmação.</p>
+    <div class="brand">
+      <p class="logo">gri<span>fo</span></p>
+      <p class="tagline">Lei Complementar 123/2006 · consultas de CNPJ e CEP</p>
+    </div>
+    <nav>
+      <button class="link-button" id="reset" type="button">Nova conversa</button>
+      <a href="https://github.com/vinicmorandi/grifo" target="_blank" rel="noreferrer">GitHub</a>
+    </nav>
   </header>
 
-  <main id="thread">
-    <p class="empty">
-      Pergunte sobre a lei — <code>o que é o Simples Nacional?</code> — ou sobre uma empresa —
-      <code>situação cadastral do CNPJ 00.000.000/0001-91</code>. A resposta só aparece depois de
-      auditada contra as evidências.
-    </p>
+  <main>
+    <div id="thread" aria-live="polite">
+      <section class="empty" id="empty">
+        <p class="eyebrow">Pergunte com fonte</p>
+        <h1>Cada afirmação da resposta aponta para o trecho da lei ou a consulta que a sustenta.</h1>
+        <p>A resposta só aparece depois de auditada contra as evidências. Se a auditoria não a sustenta, ela é descartada e você vê o porquê.</p>
+        <div class="suggestions">
+          <button class="suggestion" type="button">O que é o Simples Nacional?</button>
+          <button class="suggestion" type="button">Qual o limite de receita de uma microempresa?</button>
+          <button class="suggestion" type="button">Situação cadastral do CNPJ 00.000.000/0001-91</button>
+        </div>
+      </section>
+    </div>
+
+    <aside aria-label="Fontes citadas">
+      <div class="aside-inner" id="sources">
+        <p class="eyebrow">Fontes citadas</p>
+        <p class="aside-empty">Os trechos que sustentam a última resposta aparecem aqui.</p>
+      </div>
+    </aside>
   </main>
 
   <footer>
     <form id="form">
-      <input id="question" placeholder="sua pergunta" autocomplete="off" autofocus />
-      <button id="send" type="submit">Perguntar</button>
+      <label class="sr-only" for="question">Sua pergunta</label>
+      <input id="question" placeholder="Pergunte sobre a LC 123 ou consulte um CNPJ" autocomplete="off" autofocus />
+      <button class="ask" id="send" type="submit">Perguntar</button>
     </form>
     <p class="hint" id="hint">Nada é exibido antes de passar pela auditoria.</p>
   </footer>
 
 <script type="module">
 const thread = document.getElementById('thread');
+const sourcesPanel = document.getElementById('sources');
 const form = document.getElementById('form');
 const input = document.getElementById('question');
 const send = document.getElementById('send');
 const hint = document.getElementById('hint');
+const emptyTemplate = document.getElementById('empty').cloneNode(true);
 
 let conversationId = null;
+let turnCount = 0;
+// resultado de cada rodada: a margem mostra a última, mas uma nota de rodada
+// anterior traz as fontes dela de volta
+const results = new Map();
 
 const el = (tag, className, text) => {
   const node = document.createElement(tag);
@@ -212,6 +358,29 @@ const el = (tag, className, text) => {
   if (text !== undefined) node.textContent = text;
   return node;
 };
+
+const CHECK = '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg>';
+const ALERT = '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 2.5l6 11H2z"/><path d="M8 6.5v3.5M8 11.8v.2"/></svg>';
+
+function wireSuggestions(root) {
+  for (const button of root.querySelectorAll('.suggestion')) {
+    button.addEventListener('click', () => {
+      input.value = button.textContent;
+      form.requestSubmit();
+    });
+  }
+}
+wireSuggestions(document);
+
+document.getElementById('reset').addEventListener('click', () => {
+  conversationId = null;
+  results.clear();
+  thread.replaceChildren(emptyTemplate.cloneNode(true));
+  wireSuggestions(thread);
+  renderSources([], null);
+  hint.textContent = 'Nada é exibido antes de passar pela auditoria.';
+  input.focus();
+});
 
 form.addEventListener('submit', async (event) => {
   event.preventDefault();
@@ -226,17 +395,20 @@ form.addEventListener('submit', async (event) => {
   if (empty) empty.remove();
 
   const turn = el('section', 'turn');
-  turn.append(el('div', 'question', question));
+  turn.dataset.turn = String(++turnCount);
+  turn.append(el('p', 'eyebrow', 'Pergunta'));
+  turn.append(el('h2', 'question', question));
 
-  const trace = el('div', 'trace');
+  const trace = el('ol', 'trace');
+  trace.setAttribute('aria-label', 'Etapas');
   turn.append(trace);
   thread.append(turn);
-  window.scrollTo(0, document.body.scrollHeight);
+  turn.scrollIntoView({ behavior: 'smooth', block: 'start' });
 
   try {
     await streamAnswer(question, turn, trace);
   } catch (error) {
-    trace.append(el('div', 'done', 'falhou: ' + error.message));
+    trace.append(el('li', 'failed', 'falhou: ' + error.message));
   } finally {
     send.disabled = false;
     input.focus();
@@ -283,7 +455,7 @@ async function streamAnswer(question, turn, trace) {
         conversationId = event.id;
       } else if (event.type === 'step') {
         settle();
-        running = el('div', 'running', event.label);
+        running = el('li', 'running', event.label);
         trace.append(running);
       } else if (event.type === 'tool') {
         settle();
@@ -291,81 +463,202 @@ async function streamAnswer(question, turn, trace) {
         const label =
           event.name + '(' + Object.values(event.args).join(', ') + ') ' +
           (event.ok ? '→ ' + event.source : '→ falhou: ' + event.error);
-        trace.append(el('div', 'done', label));
+        trace.append(el('li', event.ok ? 'done tool' : 'failed tool', label));
       } else if (event.type === 'result') {
         settle();
         running = null;
-        renderResult(turn, event.result);
+        renderResult(turn, trace, event.result);
       } else if (event.type === 'error') {
         settle();
-        trace.append(el('div', 'done', 'erro: ' + event.message));
+        trace.append(el('li', 'failed', 'erro: ' + event.message));
       }
-
-      window.scrollTo(0, document.body.scrollHeight);
     }
   }
 
   settle();
 }
 
-function renderResult(turn, result) {
-  const refused = result.status === 'refused';
-  const card = el('div', refused ? 'answer refused' : 'answer');
+// Grifa, dentro de `text`, cada trecho de `phrases` que aparece literalmente.
+// Só o que bate letra por letra vira grifo: um grifo aproximado sugeriria uma
+// sustentação que a auditoria não afirmou.
+function appendHighlighted(parent, text, phrases, renderPlain) {
+  const ranges = [];
+  for (const phrase of phrases) {
+    const needle = (phrase ?? '').trim();
+    if (needle.length < 12) continue;
+    const at = text.indexOf(needle);
+    if (at === -1) continue;
+    if (ranges.some(([start, end]) => at < end && at + needle.length > start)) continue;
+    ranges.push([at, at + needle.length]);
+  }
+  ranges.sort((a, b) => a[0] - b[0]);
 
-  card.append(el('span', refused ? 'badge refused' : 'badge ok', refused ? 'recusado' : 'auditado'));
-  card.append(el('div', null, result.text));
+  let cursor = 0;
+  for (const [start, end] of ranges) {
+    renderPlain(parent, text.slice(cursor, start));
+    const mark = document.createElement('mark');
+    renderPlain(mark, text.slice(start, end));
+    parent.append(mark);
+    cursor = end;
+  }
+  renderPlain(parent, text.slice(cursor));
+}
+
+// Texto da resposta: [1] vira chamada de nota que leva ao trecho na margem e
+// [consultar_cnpj] vira uma etiqueta da ferramenta.
+function renderAnswerText(parent, text, turnId, markers, tools) {
+  const pattern = /\[([\d\s,;]+|[a-z_]{3,})\]/gi;
+  let cursor = 0;
+  for (const match of text.matchAll(pattern)) {
+    parent.append(document.createTextNode(text.slice(cursor, match.index)));
+    const inner = match[1];
+    if (/^[\d\s,;]+$/.test(inner)) {
+      for (const piece of inner.split(/[^\d]+/).filter(Boolean)) {
+        const marker = Number(piece);
+        if (!markers.includes(marker)) {
+          parent.append(document.createTextNode('[' + piece + ']'));
+          continue;
+        }
+        const link = el('a', 'cite', String(marker));
+        link.href = '#fonte-' + turnId + '-' + marker;
+        link.setAttribute('aria-label', 'fonte ' + marker);
+        link.addEventListener('click', (event) => {
+          const id = link.hash.slice(1);
+          if (!document.getElementById(id) && results.has(turnId)) {
+            const past = results.get(turnId);
+            renderSources(past.sources, past, turnId);
+          }
+          event.preventDefault();
+          document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          flash(id);
+        });
+        parent.append(link);
+      }
+    } else if (tools.includes(inner.toLowerCase())) {
+      parent.append(el('span', 'tool-cite', inner.toLowerCase()));
+    } else {
+      parent.append(document.createTextNode(match[0]));
+    }
+    cursor = match.index + match[0].length;
+  }
+  parent.append(document.createTextNode(text.slice(cursor)));
+}
+
+function flash(id) {
+  const target = document.getElementById(id);
+  if (!target) return;
+  target.classList.add('flash');
+  setTimeout(() => target.classList.remove('flash'), 1400);
+}
+
+function renderSources(sources, result, turnId) {
+  const children = [el('p', 'eyebrow', 'Fontes citadas')];
+
+  if (sources.length === 0) {
+    const toolsOnly = result && result.toolRuns.length > 0;
+    children.push(el('p', 'aside-empty', toolsOnly
+      ? 'Esta resposta veio de consultas a ferramentas, não de trechos da lei. Os dados de cada consulta estão em "Como esta resposta foi produzida".'
+      : 'Os trechos que sustentam a última resposta aparecem aqui.'));
+    sourcesPanel.replaceChildren(...children);
+    return;
+  }
+
+  const quotes = (result?.audit?.claims ?? [])
+    .filter((claim) => claim.quote && claim.quoteIsEvidence)
+    .map((claim) => claim.quote);
+
+  for (const source of sources) {
+    const card = el('section', 'source');
+    card.id = 'fonte-' + turnId + '-' + source.marker;
+
+    const head = el('div', 'source-head');
+    head.append(el('strong', null, source.marker + ' · ' + source.title));
+    head.append(el('span', null, 'similaridade ' + source.similarity.toFixed(2).replace('.', ',')));
+    card.append(head);
+
+    const text = el('p', 'source-text');
+    appendHighlighted(text, source.content, quotes, (node, chunk) => node.append(document.createTextNode(chunk)));
+    card.append(text);
+
+    card.append(el('p', 'source-meta',
+      'caracteres ' + source.charStart.toLocaleString('pt-BR') + '–' + source.charEnd.toLocaleString('pt-BR')));
+    children.push(card);
+  }
+
+  sourcesPanel.replaceChildren(...children);
+}
+
+function renderResult(turn, trace, result) {
+  const refused = result.status === 'refused';
+  const turnId = turn.dataset.turn;
+  results.set(turnId, result);
+  const markers = result.sources.map((source) => source.marker);
+  const tools = result.toolRuns.map((run) => run.name);
+  const claims = result.audit?.claims ?? [];
+  const supported = claims.filter((claim) => claim.supported).length;
+
+  const verdict = el('div', refused ? 'verdict refused' : 'verdict ok');
+  verdict.innerHTML = refused ? ALERT : CHECK;
+  verdict.append(el('span', null, refused
+    ? 'Resposta descartada: a auditoria não a sustentou'
+    : claims.length > 0
+      ? 'Auditada: ' + supported + ' de ' + claims.length + ' afirmações sustentadas'
+      : 'Auditada contra as evidências'));
+  turn.insertBefore(verdict, trace);
+
+  const answer = el('div', refused ? 'answer refused' : 'answer');
+  if (refused) {
+    answer.textContent = result.text;
+  } else {
+    // Grifa na resposta só as afirmações que a auditoria sustentou.
+    const supportedClaims = claims.filter((claim) => claim.supported).map((claim) => claim.claim);
+    appendHighlighted(answer, result.text, supportedClaims,
+      (node, chunk) => renderAnswerText(node, chunk, turnId, markers, tools));
+  }
+  turn.append(answer);
+
+  // O passo a passo some para dentro de "como foi produzida": depois da
+  // resposta, ele é detalhe, não conteúdo.
+  const how = el('details');
+  const parts = [
+    result.sources.length + (result.sources.length === 1 ? ' trecho citado' : ' trechos citados'),
+    result.toolRuns.length + (result.toolRuns.length === 1 ? ' ferramenta' : ' ferramentas'),
+  ];
+  if (claims.length > 0) parts.push(supported + ' de ' + claims.length + ' afirmações sustentadas');
+  how.append(el('summary', null, 'Como esta resposta foi produzida · ' + parts.join(', ')));
+  how.append(el('p', 'eyebrow', 'Etapas'));
+  how.append(trace);
 
   if (result.toolRuns.length > 0) {
-    const chips = el('div', 'chips');
-
+    how.append(el('p', 'eyebrow', 'Consultas'));
+    const row = el('div', 'tools');
+    how.append(row);
     for (const run of result.toolRuns) {
-      const chip = el('button', run.ok ? 'chip ok' : 'chip bad', run.name);
+      const chip = el('button', run.ok ? 'tool-chip' : 'tool-chip bad', run.name);
       chip.type = 'button';
-
+      chip.setAttribute('aria-expanded', 'false');
       const payload = el('div', 'payload');
       payload.textContent = JSON.stringify({ args: run.args, ...(run.ok ? run.data : { erro: run.error }) }, null, 2);
       payload.hidden = true;
-
-      chip.addEventListener('click', () => { payload.hidden = !payload.hidden; });
-      chips.append(chip);
-      card.append(chips, payload);
+      chip.addEventListener('click', () => {
+        payload.hidden = !payload.hidden;
+        chip.setAttribute('aria-expanded', String(!payload.hidden));
+      });
+      row.append(chip);
+      how.append(payload);
     }
   }
 
-  if (result.sources.length > 0) {
-    const box = el('details');
-    box.append(el('summary', null, result.sources.length + ' trecho(s) citado(s)'));
-
-    for (const source of result.sources) {
-      const item = el('div', 'source');
-      item.append(el('div', 'where',
-        '[' + source.marker + '] ' + source.title +
-        ' · caracteres ' + source.charStart + '–' + source.charEnd +
-        ' · similaridade ' + source.similarity));
-      item.append(el('div', 'text', source.content));
-      box.append(item);
-    }
-
-    card.append(box);
-  }
-
-  if (result.audit) {
-    const box = el('details');
-    const total = result.audit.claims.length;
-    const ok = result.audit.claims.filter((claim) => claim.supported).length;
-    box.append(el('summary', null, 'auditoria: ' + ok + ' de ' + total + ' afirmações sustentadas'));
-
-    for (const claim of result.audit.claims) {
+  if (claims.length > 0) {
+    how.append(el('p', 'eyebrow', 'Auditoria'));
+    for (const claim of claims) {
       const item = el('div', claim.supported ? 'claim ok' : 'claim bad');
       const head = el('div', null, claim.claim);
-
-      if (claim.override) {
-        head.append(el('span', 'override', claim.override));
-      }
-
+      if (claim.override) head.append(el('span', 'override', claim.override));
       item.append(head);
       item.append(el('div', 'why',
-        claim.origin === 'tool' ? 'ferramenta: ' + claim.tool : 'trecho [' + claim.marker + ']'));
+        (claim.supported ? 'sustentada · ' : 'não sustentada · ') +
+        (claim.origin === 'tool' ? 'ferramenta ' + claim.tool : 'trecho ' + claim.marker)));
 
       // A citação só é apresentada como evidência quando ela realmente está na
       // evidência. Em afirmação de ferramenta o auditor costuma repetir a
@@ -376,24 +669,21 @@ function renderResult(turn, result) {
       } else if (claim.origin === 'tool') {
         item.append(el('div', 'why', 'conferida valor por valor contra o retorno da ferramenta'));
       }
-
-      box.append(item);
+      how.append(item);
     }
-
-    card.append(box);
   }
 
   if (refused && result.draft) {
-    const box = el('details');
-    box.append(el('summary', null, 'rascunho descartado pela auditoria'));
-    box.append(el('div', 'payload', result.draft));
-    card.append(box);
+    how.append(el('p', 'eyebrow', 'Rascunho descartado pela auditoria'));
+    how.append(el('div', 'payload', result.draft));
   }
 
-  turn.append(card);
+  turn.append(how);
+  renderSources(result.sources, result, turnId);
+
   hint.textContent = refused
     ? 'A resposta foi descartada porque a auditoria não a sustentou.'
-    : 'Cada afirmação acima aponta para o trecho ou a ferramenta que a sustenta.';
+    : 'Cada afirmação aponta para o trecho ou a ferramenta que a sustenta.';
 }
 </script>
 </body>

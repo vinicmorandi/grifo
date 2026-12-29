@@ -17,10 +17,15 @@ plausible-sounding question the corpus cannot answer being refused instead of
 guessed.*
 
 > **Status:** there is a chat UI, retrieval and tool calling work end to end, and
-> the eval is at **13 of 13 on two different model families** (gpt-4o-mini and
-> gpt-5.6-luna) — ten answers and three refusals, with tool precision scored both
+> the eval reached **13 of 13 on two OpenAI models** (gpt-4o-mini and
+> gpt-5.6-luna): ten answers and three refusals, with tool precision scored both
 > ways. Every run is in `eval/results/history.md`, including the 6/8 that started
 > this and the regressions each model exposed on the way.
+>
+> Since September 2026 the default provider is **Gemini** (`src/gemini.ts`, through
+> its OpenAI-compatible endpoint), with `gemini-embedding-001` for embeddings. The
+> numbers above were measured before that switch; a Gemini run has not been
+> recorded yet, so treat them as the OpenAI baseline.
 
 ## The interface
 
@@ -148,6 +153,13 @@ money invisibly, so the loop stops at five turns and says it stopped.
 - **No build step.** Node 22 strips the types at runtime, so there is no
   transpiler in the loop; `tsc` runs in CI as a typechecker only.
 
+## Observability
+
+Every entry point preloads `src/instrumentation.ts`, which sets up OpenTelemetry
+through Logfire: HTTP calls, Postgres queries and model calls become spans of
+the same trace. Without `LOGFIRE_TOKEN` nothing is exported, so tests, CI and a
+fresh clone run exactly as before.
+
 ## Running locally
 
 ```bash
@@ -181,7 +193,9 @@ ingesting garbage.
 
 ### What article-aware chunking fixed
 
-The first eval run scored 6/8. Both failures were retrieval, not hallucination:
+The first eval run scored 6/8 (with OpenAI embeddings, before the switch to
+Gemini; the ranks below were measured then). Both failures were retrieval, not
+hallucination:
 the model said it could not find the answer and the pipeline refused. Measuring
 where the answering chunk actually ranked showed why.
 
@@ -339,7 +353,7 @@ case asserts a value that later legislation changed.
 - [x] Chat UI streaming the trace, with sources, tool calls and the audit
 - [x] Server-side conversations, with history as context and never as evidence
 - [ ] Token budget per conversation, alongside the iteration cap
-- [ ] Demo GIF in this README
+- [x] Demo GIF in this README
 - [ ] Deploy
 
 ## License
